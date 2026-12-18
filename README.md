@@ -7,12 +7,11 @@ Home: https://github.com/jesseduffield/lazygit
 
 Package license: MIT
 
-Summary: A simple terminal UI for git commands, written in Go with the gocui library.
-
+Summary: A terminal UI for Git commands, written in Go
 
 Development: https://github.com/jesseduffield/lazygit
 
-Documentation: https://godoc.org/github.com/jesseduffield/lazygit
+Documentation: https://github.com/jesseduffield/lazygit#readme
 
 Current build status
 ====================
