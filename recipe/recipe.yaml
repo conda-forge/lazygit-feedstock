@@ -1,0 +1,45 @@
+schema_version: 1
+
+context:
+  version: "0.68.0"
+
+package:
+  name: lazygit
+  version: ${{ version }}
+
+source:
+  url: https://github.com/jesseduffield/lazygit/archive/v${{ version }}.tar.gz
+  sha256: aca5ce2875c11c9933b50c3858299893848cbdb140100d26481303a6cda8822f
+
+build:
+  number: 1
+  script:
+    - if: win
+      then: go build -ldflags "-s -w" -v -o "%LIBRARY_BIN%\lazygit.exe"
+      else: go build -ldflags "-s -w" -v -o "$PREFIX/bin/lazygit"
+    - go-licenses save . --save_path library_licenses
+
+requirements:
+  build:
+    - ${{ compiler('go-nocgo') }}
+    - go-licenses
+
+tests:
+  - script: lazygit --help
+  - package_contents:
+      bin:
+        - lazygit
+
+about:
+  homepage: https://github.com/jesseduffield/lazygit
+  repository: https://github.com/jesseduffield/lazygit
+  documentation: https://github.com/jesseduffield/lazygit#readme
+  summary: A terminal UI for Git commands, written in Go
+  license: MIT
+  license_file:
+    - LICENSE
+    - library_licenses/
+
+extra:
+  recipe-maintainers:
+    - dbast
