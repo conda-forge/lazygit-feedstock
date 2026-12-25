@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.68.0"
+  version: "0.69.0"
 
 package:
   name: lazygit
@@ -9,10 +9,10 @@ package:
 
 source:
   url: https://github.com/jesseduffield/lazygit/archive/v${{ version }}.tar.gz
-  sha256: aca5ce2875c11c9933b50c3858299893848cbdb140100d26481303a6cda8822f
+  sha256: d937c3029bdfd26f2d9612ea978c29d035393f7b43298bdbdf136b92f4ab24c0
 
 build:
-  number: 1
+  number: 0
   script:
     - if: win
       then: go build -ldflags "-s -w" -v -o "%LIBRARY_BIN%\lazygit.exe"
